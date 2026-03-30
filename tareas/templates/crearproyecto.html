@@ -1,0 +1,28 @@
+{%extends 'layout.html'%}
+
+{%block content%}
+
+    {% include 'cerrarsesion.html' %}
+
+    <div class="w-[400px] mx-auto px-6 py-10 space-y-6 pb-3">
+        <h1 class="text-center">Crear Proyecto</h1>
+    </div>
+
+    <form action="{% url 'crearproyecto' %}" method="post" class="text-center">
+        {% csrf_token %}
+
+        <div class="w-[400px] mx-auto px-6 py-10 space-y-6 pb-3">
+
+            <input type="text" name="nombre" placeholder="Nombre del proyecto" class="w-full px-4 py-2 border border-slate-700 rounded-lg bg-slate-900 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+            <input type="text" name="descripcion" placeholder="Descripcion del proyecto" class="w-full px-4 py-2 border border-slate-700 rounded-lg bg-slate-900 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" required>           
+            
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200">Crear Proyecto</button>
+            
+            <button type="button" class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                <a href="{% url 'dashboardproyectos' %}">Volver</a>
+            </button>
+        </div>
+        
+    </form>       
+    
+{%endblock%}

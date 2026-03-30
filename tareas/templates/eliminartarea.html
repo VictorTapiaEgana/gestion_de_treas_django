@@ -1,0 +1,24 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+    <section class="p-6">
+        <h1 class="text-2xl font-bold mb-4">Eliminar Tarea</h1>
+        <p>¿Estás seguro de que quieres eliminar la tarea 
+            <br><span class="font-bold">{{ tarea.titulo }}</span>?
+            <p>del proyecto <br><span class="font-bold text-blue-500">{{ tarea.proyecto.nombre }}</span></p>
+            <br><b>Usuario:</b> <span class="text-red-500">{{ tarea.usuario.username }}</span>
+            <br>
+            <br>
+            Esta acción no se puede deshacer.
+
+        </p>
+    </section>
+    
+    <form method="post" class="flex gap-2 p-6">
+        {% csrf_token %}
+        <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded">Eliminar</button>
+        <a href="{% url 'dashboard' %}" class="bg-gray-500 text-white px-4 py-2 rounded">Cancelar</a>
+    </form> 
+
+{% endblock %}

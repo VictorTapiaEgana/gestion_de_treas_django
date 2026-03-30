@@ -1,0 +1,94 @@
+{%extends 'layout.html'%}
+
+{%block content%}
+
+    {% include 'cerrarsesion.html' %}
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        <a href="{% url 'dashboard' %}" class="w-full underline text-yellow-400">
+            Administrar Tareas            
+        </a>
+
+        {% if messages %}
+            {% for message in messages %}
+                {% if message.tags == 'success' %}
+                    <div class="w-full mx-auto px-6 space-y-6 pb-3 bg-success rounded-2xl bg-emerald-50 border-emerald-500 text-emerald-800">
+                        <div class="text-center">
+                            {{ message }}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+        <h1 class="text-3xl font-bold text-white mb-6 mt-6">Dashboard Proyectos</h1>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/50 shadow-xl">
+            <section class="p-4 text-right">
+
+                <a href="{% url 'crearproyecto' %}" class="w-full">
+                    <button class="inline-block w-[180px] bg-yellow-800 hover:bg-yellow-700 text-white font-bold py-3 px-6 rounded-xl border border-yellow-700 transition duration-200 transform active:scale-95 shadow-lg">
+                        Crear proyecto
+                    </button>
+                </a>
+
+            </section>
+
+            <table class="w-full text-left table-auto">
+                
+                <thead class="border-b border-slate-800 bg-slate-900">
+                    <tr>
+                        <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400">ID Proyecto</th>
+                        <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400">Nombre</th>
+                        <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400">Descripcion</th>
+                        <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-400 text-center">fecha Creacion</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-slate-800 text-sm">
+
+                    
+
+                        {% for proyecto in proyectos %}
+                            <tr class="hover:bg-slate-800/30 transition-colors duration-150">
+                                <td class="px-6 py-5 font-mono text-slate-400">#PR-{{proyecto.id}}</td>
+                                <td class="px-6 py-5">
+                                    <p class="font-semibold text-white">{{proyecto.nombre}}</p>
+                                    <p class="text-xs text-slate-500 mt-1">Descripción: {{proyecto.descripcion}}</p>
+                                </td>
+
+                                <td class="px-6 py-5">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium">                                         
+                                        {{proyecto.fecha_creacion|date:"d/m/Y"}}
+                                    </span>
+                                </td>
+
+                                <td class="px-6 py-5">
+
+                                    <div class="flex items-center justify-center gap-3">
+                                        
+                                        <a href="{% url 'actualizarproyecto' proyecto.id %}" title="Actualizar proyecto" class="text-emerald-500 hover:text-emerald-400 hover:bg-emerald-500/10 p-2 rounded-lg transition-colors">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                            </svg>
+                                        </a>
+
+                                        <a href="{% url 'eliminarproyecto' proyecto.id %}" title="Eliminar proyecto" class="text-red-500 hover:text-red-400 hover:bg-red-500/10 p-2 rounded-lg transition-colors">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </a>
+                                        
+                                    </div>
+
+                                </td>
+
+                        {% endfor %}
+                    </tbody>
+            </table>
+        </div>
+    </main>
+
+    
+
+{%endblock%}

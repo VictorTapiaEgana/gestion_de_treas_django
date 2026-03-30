@@ -1,0 +1,51 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <nav class="flex items-center justify-between px-8 py-6 max-w-7xl mx-auto">
+        <div class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent">
+            {{titulo}}
+        </div>        
+        <form action="{% url 'login' %}" method="get">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-full text-sm font-semibold transition">
+                Iniciar Sesión
+            </button>
+        </form>
+    </nav>
+
+        <header class="max-w-7xl mx-auto px-8 py-20 text-center">
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
+            Gestiona tus tareas <br/>
+            <span class="text-blue-500">sin complicaciones.</span>
+        </h1>
+        <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+            La herramienta de productividad diseñada para equipos que buscan simplicidad. Organiza, prioriza y completa tus proyectos en un solo lugar.
+        </p>
+        <div class="flex flex-col md:flex-row justify-center gap-4">
+            
+            <form action="{% url 'login' %}" method="get">
+                <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-blue-900/20 transition">
+                    Empieza Gratis
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-8 py-24 border-t border-slate-900">
+        <div class="grid md:grid-cols-2 gap-12">
+            <div class="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-blue-500/50 transition">
+                <div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Enfoque Total</h3>
+                <p class="text-slate-400">Interfaz minimalista libre de distracciones para que te centres en lo que importa.</p>
+            </div>
+            <div class="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-indigo-500/50 transition">
+                <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Colaboración Sincronizada</h3>
+                <p class="text-slate-400">Trabaja con tu equipo en tiempo real sin perder el hilo de las actualizaciones.</p>
+            </div>            
+        </div>
+    </section>
+{% endblock %}
