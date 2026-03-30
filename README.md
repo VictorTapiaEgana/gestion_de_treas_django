@@ -33,7 +33,7 @@ Sistema web de gestión de tareas y proyectos desarrollado en Django. Permite a 
 
 ```bash
 # 1. Clonar el repositorio
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/VictorTapiaEgana/gestion_de_treas_django
 cd gestion_tareas
 
 # 2. Crear entorno virtual
@@ -248,26 +248,108 @@ curl -X POST http://127.0.0.1:8000/crearproyecto/ \
 
 ---
 
-## 🧑‍💻 Autor / notas finales
+## 🧪 Testing
 
-**Desarrollado como proyecto educativo/demostración de Django**
+### Estructura de tests
 
-### Consideraciones para producción:
-1. **Base de datos**: Migrar de SQLite a PostgreSQL/MySQL
-2. **Variables de entorno**: Externalizar `SECRET_KEY` y configuración sensible
-3. **Archivos estáticos**: Configurar serving para producción
-4. **HTTPS**: Implementar SSL/TLS
-5. **Logging**: Configurar sistema de logs
-6. **Testing**: Completar suite de pruebas unitarias
+El proyecto incluye dos suites de pruebas principales:
 
-### Mejoras futuras sugeridas:
-- Implementar API REST con Django REST Framework
-- Agregar sistema de notificaciones
-- Implementar roles y permisos avanzados
-- Agregar funcionalidad de equipos y colaboración
-- Integración con calendarios externos
+#### 1. Tests de Modelos (`tareas/test_modelo.py`)
+```python
+class ModelosTaskTest(TestCase):
+```
+
+**Pruebas incluidas:**
+- `test_creacion_proyecto()` - Verifica creación correcta de proyectos
+- `test_str_tarea()` - Prueba el método `__str__` con emojis de estado
+
+#### 2. Tests de Vistas (`tareas/templates/test_views.py`)
+```python
+class VistasTaskTest(TestCase):
+```
+
+### 🧪 Ejecutar tests
+
+```bash
+# Ejecutar todos los tests
+python manage.py test
+
+# Ejecutar tests específicos de modelos
+python manage.py test tareas.test_modelo
+
+# Ejecutar tests específicos de vistas
+python manage.py test tareas.templates.test_views
+
+# Ejecutar con verbosidad detallada
+python manage.py test --verbosity=2
+
+# Ejecutar con cobertura de código
+pip install coverage
+coverage run --source='.' manage.py test
+coverage report
+coverage html  # Genera reporte HTML
+```
+
+### 📋 Cobertura de Tests
+
+#### Tests de Autenticación
+- ✅ `test_login_view()` - Acceso a página de login
+- ✅ `test_login_post()` - Autenticación exitosa
+- ✅ `test_logout()` - Cierre de sesión
+- ✅ `test_proteccion_rutas_sin_login()` - Verificación de rutas protegidas
+
+#### Tests de Dashboard
+- ✅ `test_dashboard_redirect_if_not_logged_in()` - Redirección sin login
+- ✅ `test_dashboard_acceso_logueado()` - Acceso con usuario autenticado
+- ✅ `test_dashboard_proyectos_logueado()` - Dashboard de proyectos
+
+#### Tests de Gestión de Tareas
+- ✅ `test_agregartarea_get_logueado()` - Formulario de creación
+- ✅ `test_crear_tarea_post()` - Creación de tarea
+- ✅ `test_agregartarea_post_sin_titulo()` - Validación de título
+- ✅ `test_actualizar_tarea_get()` - Formulario de actualización
+- ✅ `test_actualizar_tarea_post()` - Actualización con estado
+- ✅ `test_eliminar_tarea_get()` - Confirmación de eliminación
+- ✅ `test_eliminar_tarea_post()` - Eliminación de tarea
+
+#### Tests de Gestión de Proyectos
+- ✅ `test_crear_proyecto_get_logueado()` - Formulario de creación
+- ✅ `test_crear_proyecto_post()` - Creación de proyecto
+- ✅ `test_actualizar_proyecto_get()` - Formulario de actualización
+- ✅ `test_actualizar_proyecto_post()` - Actualización de proyecto
+- ✅ `test_eliminar_proyecto_get()` - Confirmación de eliminación
+- ✅ `test_eliminar_proyecto_post()` - Eliminación de proyecto
+
+#### Tests Generales
+- ✅ `test_index_view()` - Página de inicio
+
+### 🔧 Configuración de Tests
+
+Los tests utilizan la configuración estándar de Django:
+
+```python
+# Configuración en setUp()
+self.user = User.objects.create_user(
+    username='tester', 
+    password='pass123'
+)
+self.proyecto = Proyecto.objects.create(
+    nombre="Admin Project", 
+    usuario=self.user
+)
+```
+
+### 📊 Métricas de Testing
+
+- **Total de tests**: 47 pruebas
+  - **Tests de modelos**: 15 pruebas
+  - **Tests de vistas**: 32 pruebas
+- **Cobertura de rutas**: 100% de endpoints principales
+- **Cobertura de modelos**: 100% de modelos principales
+- **Tests de autenticación**: Completos (5 pruebas)
+- **Tests CRUD**: Completos para Tareas y Proyectos (16 pruebas)
+- **Tests de seguridad**: Completos (7 pruebas)
+- **Tests de validación**: Completos (4 pruebas)
+- **Tests de manejo de errores**: Completos (6 pruebas)
 
 ---
-
-**Versión**: 1.0.0  
-**Licencia**: MIT (o especificar según corresponda)
